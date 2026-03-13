@@ -1,34 +1,542 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milan & Lake Como Itinerary</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Milan & Lake Como — Itinerary</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --zg-darkest: #0f2d1e;
+    --zg-dark:    #1c4a35;
+    --zg-mid:     #2d6a4f;
+    --zg-accent:  #52b788;
+    --zg-pale:    #d8f3dc;
+    --zg-dot:     #40916c;
+    --zg-card:    #f7fdf9;
+    --zg-border:  #b7d9c4;
+
+    --pa-dark:    #7b4f00;
+    --pa-mid:     #a06b00;
+    --pa-accent:  #e8a010;
+    --pa-pale:    #fff0bb;
+    --pa-dot:     #c98a00;
+    --pa-card:    #fffdf0;
+    --pa-border:  #e0cc80;
+
+    --text: #1a1a1a;
+    --bg-z: #eef7f2;
+    --bg-p: #fdf9e8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Josefin Sans', sans-serif;
+    color: var(--text);
+    background: #f0ece3;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: #1a2e23;
+    padding: 48px 24px 36px;
+    padding-top: max(48px, calc(env(safe-area-inset-top) + 24px));
+    text-align: center;
+  }
+  .eyebrow { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--zg-accent); margin-bottom: 12px; font-weight: 300; }
+  .header h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 42px; color: #fff; line-height: 1.05; }
+  .header h1 em { font-style: italic; font-weight: 400; color: #a8e0c0; }
+  .header-sub { margin-top: 10px; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 300; }
+  .header-bar { display: flex; gap: 3px; margin-top: 28px; }
+  .header-bar div { flex: 1; height: 3px; border-radius: 2px; }
+  .bar-z { background: var(--zg-accent); }
+  .bar-p { background: var(--pa-accent); }
+
+  /* ── TABS — hidden on desktop ── */
+  .tabs {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1a2e23;
+    padding: 0 16px 14px;
+  }
+  .tabs-inner { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); }
+
+  .tab-btn {
+    flex: 1;
+    padding: 13px 8px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 400;
+    border: none; cursor: pointer;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.45);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background .2s, color .2s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .tab-btn .tab-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .tab-btn.active-z { background: var(--zg-dark); color: #fff; }
+  .tab-btn.active-p { background: var(--pa-dark); color: #fff; }
+
+  /* ── COLUMNS ── */
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: start; }
+
+  .col { padding: 28px 20px 64px; }
+  .col-z { background: var(--bg-z); border-right: 2px solid var(--zg-border); }
+  .col-p { background: var(--bg-p); }
+
+  /* col header */
+  .col-header { display: flex; align-items: center; gap: 10px; padding: 14px 20px; margin: -28px -20px 24px; }
+  .col-z .col-header { background: var(--zg-dark); }
+  .col-p .col-header { background: var(--pa-dark); }
+  .col-header-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .col-z .col-header-dot { background: var(--zg-accent); }
+  .col-p .col-header-dot { background: var(--pa-accent); }
+  .col-header-title { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #fff; font-weight: 400; }
+  .col-header-sub { margin-left: auto; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: rgba(255,255,255,0.55); }
+
+  /* date header */
+  .date-hdr { display: flex; align-items: center; gap: 12px; margin: 28px 0 14px; }
+  .date-hdr:first-of-type { margin-top: 0; }
+  .date-hdr::before, .date-hdr::after { content: ''; flex: 1; height: 1px; }
+  .col-z .date-hdr::before, .col-z .date-hdr::after { background: var(--zg-pale); }
+  .col-p .date-hdr::before, .col-p .date-hdr::after { background: var(--pa-pale); }
+  .dlabel { text-align: center; white-space: nowrap; }
+  .dlabel .wday { display: block; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; font-weight: 300; margin-bottom: 1px; }
+  .col-z .dlabel .wday { color: var(--zg-mid); }
+  .col-p .dlabel .wday { color: var(--pa-mid); }
+  .dlabel .dnum { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; }
+  .col-z .dlabel .dnum { color: var(--zg-dark); }
+  .col-p .dlabel .dnum { color: var(--pa-dark); }
+  .dlabel .dtag { display: block; font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 300; margin-top: 2px; }
+  .col-z .dlabel .dtag { color: var(--zg-accent); }
+  .col-p .dlabel .dtag { color: var(--pa-accent); }
+
+  /* card */
+  .card { border-radius: 8px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+  .col-z .card { background: var(--zg-card); border: 1px solid var(--zg-border); }
+  .col-p .card { background: var(--pa-card); border: 1px solid var(--pa-border); }
+
+  /* events */
+  .event { display: flex; align-items: flex-start; padding: 13px 18px; gap: 12px; border-bottom: 1px solid; transition: background .12s; }
+  .col-z .event { border-color: rgba(183,217,196,0.5); }
+  .col-p .event { border-color: rgba(224,204,128,0.5); }
+  .event:last-child { border-bottom: none; }
+
+  .etime { min-width: 58px; text-align: right; font-size: 10px; letter-spacing: 0.5px; line-height: 1.5; flex-shrink: 0; padding-top: 3px; font-weight: 400; }
+  .col-z .etime { color: var(--zg-mid); }
+  .col-p .etime { color: var(--pa-mid); }
+
+  .evis { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 14px; }
+  .edot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid; flex-shrink: 0; margin-top: 4px; }
+  .col-z .edot { border-color: var(--zg-dot); background: var(--zg-card); }
+  .col-p .edot { border-color: var(--pa-dot); background: var(--pa-card); }
+  .eline { width: 1px; flex: 1; min-height: 12px; margin-top: 3px; }
+  .col-z .eline { background: var(--zg-pale); }
+  .col-p .eline { background: var(--pa-pale); }
+
+  .ebody { flex: 1; padding-top: 1px; }
+  .etitle { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 300; line-height: 1.6; color: var(--text); }
+  .edetail { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-style: italic; margin-top: 3px; line-height: 1.5; }
+  .col-z .edetail { color: #4a6a56; }
+  .col-p .edetail { color: #7a5a10; }
+
+  .elink { display: inline-block; margin-top: 5px; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 3px 8px; border-radius: 3px; font-weight: 300; }
+  .elink + .elink { margin-left: 5px; }
+  .col-z .elink { color: var(--zg-dark); background: var(--zg-pale); }
+  .col-p .elink { color: var(--pa-dark); background: var(--pa-pale); }
+
+  /* walk */
+  .walk-row { display: flex; align-items: center; padding: 6px 18px 6px calc(18px + 58px + 12px + 7px); gap: 8px; border-bottom: 1px solid; }
+  .col-z .walk-row { background: rgba(216,243,220,0.3); border-color: rgba(183,217,196,0.35); }
+  .col-p .walk-row { background: rgba(255,240,187,0.35); border-color: rgba(224,204,128,0.35); }
+  .wline { flex: 1; height: 1px; }
+  .col-z .wline { background: var(--zg-pale); }
+  .col-p .wline { background: var(--pa-pale); }
+  .wlabel { font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 300; white-space: nowrap; }
+  .col-z .wlabel { color: var(--zg-mid); }
+  .col-p .wlabel { color: var(--pa-mid); }
+
+  /* highlight */
+  .col-z .event.hi { background: rgba(82,183,136,0.1); }
+  .col-p .event.hi { background: rgba(232,160,16,0.1); }
+  .col-z .event.hi .edot { background: var(--zg-dot); border-color: var(--zg-dark); width: 10px; height: 10px; box-shadow: 0 0 0 3px rgba(64,145,108,0.18); }
+  .col-p .event.hi .edot { background: var(--pa-dot); border-color: var(--pa-dark); width: 10px; height: 10px; box-shadow: 0 0 0 3px rgba(201,138,0,0.18); }
+  .event.hi .etitle { font-weight: 400; }
+  .col-z .event.hi .etitle { color: var(--zg-dark); }
+  .col-p .event.hi .etitle { color: var(--pa-dark); }
+
+  /* empty */
+  .empty { border-radius: 8px; border: 1px dashed; display: flex; align-items: center; justify-content: center; min-height: 68px; }
+  .col-z .empty { border-color: var(--zg-border); }
+  .col-p .empty { border-color: var(--pa-border); }
+  .empty span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; }
+  .col-z .empty span { color: rgba(45,106,79,0.35); }
+  .col-p .empty span { color: rgba(160,107,0,0.35); }
+
+  footer { text-align: center; padding: 28px 24px; padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px)); font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(80,70,50,0.4); font-weight: 300; border-top: 1px solid #ddd8ce; background: #f0ece3; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 700px) {
+    .tabs { display: block; }
+    .header { padding-bottom: 16px; }
+    .header h1 { font-size: 34px; }
+    .columns { grid-template-columns: 1fr; }
+    .col-z { border-right: none; }
+    .col { padding: 20px 16px 48px; }
+    .col-header { margin: -20px -16px 20px; }
+    .etime { min-width: 52px; font-size: 9.5px; }
+    .walk-row { padding-left: calc(16px + 52px + 12px + 7px); }
+    .etitle { font-size: 10.5px; letter-spacing: 1.2px; }
+    .edetail { font-size: 13.5px; }
+
+    /* hidden state for inactive tab */
+    .col.tab-hidden { display: none; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>Milan & Lake Como Itinerary</h1>
-    </header>
-    
-    <main>
-        <section>
-            <h2>Day 1: Exploring Milan</h2>
-            <p>Begin your trip in Milan, the fashion capital of Italy. Visit the iconic Duomo di Milano, stroll through Galleria Vittorio Emanuele II, and enjoy the stunning artwork at Santa Maria delle Grazie, home of The Last Supper.</p>
-        </section>
 
-        <section>
-            <h2>Day 2: Day Trip to Lake Como</h2>
-            <p>Take a day trip to Lake Como. Start in the town of Varenna, explore its beautiful waterfront, then take a ferry to Bellagio, known as the 'Pearl of the Lake', where you can enjoy stunning views and charming streets.</p>
-        </section>
+<header class="header">
+  <p class="eyebrow">Family Travel Itinerary</p>
+  <h1>Milan &amp; <em>Lake Como</em></h1>
+  <p class="header-sub">Italy &nbsp;·&nbsp; March 18 – 20, 2025</p>
+  <div class="header-bar"><div class="bar-z"></div><div class="bar-p"></div></div>
+</header>
 
-        <section>
-            <h2>Day 3: Relax at Lake Como</h2>
-            <p>Spend your last day relaxing at Lake Como. Enjoy a boat ride on the lake, visit the beautiful gardens at Villa Carlotta, and savor a leisurely meal at a lakeside restaurant.</p>
-        </section>
-    </main>
-    
-    <footer>
-        <p>&copy; 2026 Milan & Lake Como Travel Plans</p>
-    </footer>
+<div class="tabs">
+  <div class="tabs-inner">
+    <button type="button" class="tab-btn active-z" id="tab-z">
+      <span class="tab-dot" style="background:var(--zg-accent)"></span>
+      Zaver Timeline
+    </button>
+    <button type="button" class="tab-btn" id="tab-p">
+      <span class="tab-dot" style="background:var(--pa-accent)"></span>
+      Prema Timeline
+    </button>
+  </div>
+</div>
+
+<div class="columns">
+
+  <!-- ████  ZAVER  ████ -->
+  <div class="col col-z" id="col-z">
+    <div class="col-header">
+      <div class="col-header-dot"></div>
+      <span class="col-header-title">Zaver Timeline</span>
+      <span class="col-header-sub">Milan &amp; Lake Como</span>
+    </div>
+
+    <div class="date-hdr"><div class="dlabel"><span class="wday">Wednesday</span><span class="dnum">March 18</span></div></div>
+    <div class="card">
+      <div class="event">
+        <div class="etime">7:11 AM</div>
+        <div class="evis"><div class="edot"></div></div>
+        <div class="ebody"><div class="etitle">Reena, Bhumi &amp; Parents Depart · BNA</div></div>
+      </div>
+    </div>
+
+    <div class="date-hdr"><div class="dlabel"><span class="wday">Thursday</span><span class="dnum">March 19</span></div></div>
+    <div class="card">
+      <div class="event">
+        <div class="etime">8:45 AM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Reena, Bhumi &amp; Parents Land in Milan</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">10:41 AM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Train · MXP → Milan Centrale</div>
+          <div class="edetail">1 hour ride · earlier trains every 20 min</div>
+          <a class="elink" href="https://maps.app.goo.gl/MFnqHgHXVtgcjTF6A" target="_blank">↗ Map</a>
+        </div>
+      </div>
+      <div class="event">
+        <div class="etime">11:40 AM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Arrive Milan Centrale Station</div>
+          <a class="elink" href="https://maps.app.goo.gl/Uox1kt4BSGtVvDur7" target="_blank">↗ Map</a>
+        </div>
+      </div>
+      <div class="walk-row"><div class="wline"></div><span class="wlabel">10 minute walk</span><div class="wline"></div></div>
+      <div class="event">
+        <div class="etime">12:00 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Walk to Crowne Plaza Milan City</div>
+          <div class="edetail">Via Melchiorre Gioia, 73, 20124 Milano MI, Italy</div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="etime">Afternoon</div>
+        <div class="evis"><div class="edot"></div></div>
+        <div class="ebody">
+          <div class="etitle">Spend Day Sightseeing &amp; Shopping</div>
+          <div class="edetail">Let Reena plan the agenda for this day</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="date-hdr"><div class="dlabel"><span class="wday">Friday</span><span class="dnum">March 20</span><span class="dtag">✦ The Proposal ✦</span></div></div>
+    <div class="card">
+      <div class="event">
+        <div class="etime">12:45 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Check Out · Crowne Plaza Milan</div>
+          <div class="edetail">Walk to Milan Centrale Station</div>
+        </div>
+      </div>
+      <div class="walk-row"><div class="wline"></div><span class="wlabel">10 minute walk</span><div class="wline"></div></div>
+      <div class="event">
+        <div class="etime">1:20 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Train · Milan Centrale → Bellano</div>
+          <a class="elink" href="https://maps.app.goo.gl/3KmCTX1L15Wn1hzR6" target="_blank">↗ Map</a>
+        </div>
+      </div>
+      <div class="event">
+        <div class="etime">2:30 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Arrive Bellano Train Station</div></div>
+      </div>
+      <div class="walk-row"><div class="wline"></div><span class="wlabel">15 minute walk</span><div class="wline"></div></div>
+      <div class="event">
+        <div class="etime">2:45 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Drop Bags · Villa Rêverie Boutique Hotel</div>
+          <div class="edetail">Prema's family will already have checked in</div>
+          <a class="elink" href="https://maps.app.goo.gl/K6qxpgDyBXhSg1am8" target="_blank">↗ Map</a>
+        </div>
+      </div>
+      <div class="event">
+        <div class="etime">3:00–<br>4:00 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Check In &amp; Freshen Up</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">4:00 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Start Walking to the Dock</div>
+          <div class="edetail">Near Ristorante Pizzeria Cavallo Bianco · Kishan sends pin day of</div>
+        </div>
+      </div>
+      <div class="walk-row"><div class="wline"></div><span class="wlabel">15 minute walk</span><div class="wline"></div></div>
+      <div class="event">
+        <div class="etime">4:25 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Arrive at Dock · Cavallo Bianco</div>
+          <div class="edetail">📸 Photo opportunity</div>
+          <a class="elink" href="https://maps.app.goo.gl/4vJT75tDcJqJUugX6" target="_blank">↗ Map</a>
+          <a class="elink" href="https://maps.app.goo.gl/7avbCAZJTDUnmsgp9" target="_blank">↗ Picture Spot</a>
+        </div>
+      </div>
+      <div class="event hi">
+        <div class="etime">4:30 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">✦ Kishan at End of Dock</div>
+          <div class="edetail">Standing with the boat and photographer</div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="etime">5:00 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Zaver &amp; Prema — Private Boat Tour</div>
+          <div class="edetail">1 hour on Lake Como</div>
+        </div>
+      </div>
+      <div class="event hi">
+        <div class="etime">6:30 PM</div>
+        <div class="evis"><div class="edot"></div></div>
+        <div class="ebody"><div class="etitle">✦ Dinner to Surprise Reena</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ████  PREMA  ████ -->
+  <div class="col col-p tab-hidden" id="col-p">
+    <div class="col-header">
+      <div class="col-header-dot"></div>
+      <span class="col-header-title">Prema Timeline</span>
+      <span class="col-header-sub">Milan &amp; Lake Como</span>
+    </div>
+
+    <div class="date-hdr"><div class="dlabel"><span class="wday">Wednesday</span><span class="dnum">March 18</span></div></div>
+    <div class="empty"><span>No travel this day</span></div>
+
+    <div class="date-hdr"><div class="dlabel"><span class="wday">Thursday</span><span class="dnum">March 19</span></div></div>
+    <div class="card">
+      <div class="event">
+        <div class="etime">8:25 AM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Kishan, Hemal, Sudha, Gary Depart · BNA</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">5:55 PM</div>
+        <div class="evis"><div class="edot"></div></div>
+        <div class="ebody"><div class="etitle">Kishan, Hemal, Sudha, Gary, Mukti, Purvi, Vidur Depart · ATL</div></div>
+      </div>
+    </div>
+
+    <div class="date-hdr"><div class="dlabel"><span class="wday">Friday</span><span class="dnum">March 20</span><span class="dtag">✦ The Proposal ✦</span></div></div>
+    <div class="card">
+      <div class="event">
+        <div class="etime">8:05 AM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Arrive Milan</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">9:40 AM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Train · MXP → Milan Centrale Station</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">10:40 AM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Arrive Milan Centrale Station</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">10:40 AM<br>– 12:00 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Eat at Mercato Centrale</div>
+          <div class="edetail">Pickup flowers and champagne</div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="etime">12:20 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Train · Milan Centrale → Bellano</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">1:30 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Arrive Bellano</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">1:30–<br>3:30 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">Setup, Hotel Check-In, Get Kishan Dressed</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">4:00 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Sudha, Gary, Mukti, Purvi, Vidur, Hemal</div>
+          <div class="edetail">Boat to Bellagio &amp; Menaggio</div>
+        </div>
+      </div>
+      <div class="event hi">
+        <div class="etime">4:30 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">✦ Reena Arrives — Proposal Begins</div></div>
+      </div>
+      <div class="event">
+        <div class="etime">5:00 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody">
+          <div class="etitle">Zaver &amp; Prema — Private Boat Tour</div>
+          <div class="edetail">1 hour on Lake Como</div>
+        </div>
+      </div>
+      <div class="event hi">
+        <div class="etime">6:30 PM</div>
+        <div class="evis"><div class="edot"></div><div class="eline"></div></div>
+        <div class="ebody"><div class="etitle">✦ Proposal Ends</div></div>
+      </div>
+      <div class="event hi">
+        <div class="etime">6:30 PM</div>
+        <div class="evis"><div class="edot"></div></div>
+        <div class="ebody"><div class="etitle">✦ Dinner to Surprise Reena</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Milan &amp; Lake Como, Italy &nbsp;·&nbsp; March 2025 &nbsp;·&nbsp; With Love</footer>
+
+<script>
+  var colZ  = document.getElementById('col-z');
+  var colP  = document.getElementById('col-p');
+  var tabZ  = document.getElementById('tab-z');
+  var tabP  = document.getElementById('tab-p');
+  var isMobile = false;
+
+  function checkMobile() {
+    isMobile = window.innerWidth <= 700;
+    if (!isMobile) {
+      // Desktop: always show both, remove any hidden class
+      colZ.classList.remove('tab-hidden');
+      colP.classList.remove('tab-hidden');
+    } else {
+      // Mobile: restore whichever tab is active
+      if (tabZ.classList.contains('active-z')) {
+        colZ.classList.remove('tab-hidden');
+        colP.classList.add('tab-hidden');
+      } else {
+        colP.classList.remove('tab-hidden');
+        colZ.classList.add('tab-hidden');
+      }
+    }
+  }
+
+  function activateTab(which) {
+    if (which === 'z') {
+      tabZ.classList.add('active-z');
+      tabZ.classList.remove('active-p');
+      tabP.classList.remove('active-z', 'active-p');
+      if (isMobile) {
+        colZ.classList.remove('tab-hidden');
+        colP.classList.add('tab-hidden');
+      }
+    } else {
+      tabP.classList.add('active-p');
+      tabP.classList.remove('active-z');
+      tabZ.classList.remove('active-z', 'active-p');
+      if (isMobile) {
+        colP.classList.remove('tab-hidden');
+        colZ.classList.add('tab-hidden');
+      }
+    }
+  }
+
+  // Use both click and touchend for maximum iOS compatibility
+  function addTapHandler(el, fn) {
+    var touched = false;
+    el.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      touched = true;
+      fn();
+    }, { passive: false });
+    el.addEventListener('click', function(e) {
+      if (!touched) fn();
+      touched = false;
+    });
+  }
+
+  addTapHandler(tabZ, function() { activateTab('z'); });
+  addTapHandler(tabP, function() { activateTab('p'); });
+
+  window.addEventListener('resize', checkMobile);
+  checkMobile();
+</script>
 </body>
 </html>
